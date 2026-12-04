@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Justin Barrow Portfolio</title>
+<meta name="description" content="Justin Barrow: AI systems and security tooling, with the technical approach behind each project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a single column of wide project cards under a quiet hero.
+   Light palette: paper, ink and a deep teal accent. Dark palette below. */
+:root {
+  --bg: #f4f3ef;
+  --surface: #ffffff;
+  --ink: #15202b;
+  --muted: #56626c;
+  --line: #d9d9d1;
+  --accent: #0d6b5c;
+  --accent-ink: #ffffff;
+  --warn: #8a4f10;
+  --warn-bg: #f6e7d2;
+  --ok-bg: #d9efe9;
+  --chip-bg: #ecece6;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1417;
+    --surface: #161d22;
+    --ink: #e6ecee;
+    --muted: #9aa7ae;
+    --line: #2a353d;
+    --accent: #5ccab0;
+    --accent-ink: #0f1417;
+    --warn: #e7b26b;
+    --warn-bg: #3a2c18;
+    --ok-bg: #173a33;
+    --chip-bg: #212b32;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1417;
+  --surface: #161d22;
+  --ink: #e6ecee;
+  --muted: #9aa7ae;
+  --line: #2a353d;
+  --accent: #5ccab0;
+  --accent-ink: #0f1417;
+  --warn: #e7b26b;
+  --warn-bg: #3a2c18;
+  --ok-bg: #173a33;
+  --chip-bg: #212b32;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* Top bar */
+.top {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+  padding: 22px 0; border-bottom: 1px solid var(--line);
+}
+.brand { font-family: var(--display); font-weight: 600; font-size: 20px; letter-spacing: -0.01em; }
+.nav { display: flex; gap: 22px; flex-wrap: wrap; }
+.nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+.nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 88px 0 72px; display: grid; grid-template-columns: 1fr; gap: 28px; }
+.eyebrow { font-family: var(--mono); font-size: 13px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em; margin: 0; }
+.hero h1 {
+  font-family: var(--display); font-weight: 600; font-size: clamp(44px, 7vw, 84px);
+  line-height: 1.02; letter-spacing: -0.02em; margin: 0; text-wrap: balance; max-width: 16ch;
+}
+.lede { font-size: clamp(18px, 2vw, 21px); color: var(--muted); max-width: 46ch; margin: 0; }
+.stats { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+.stat {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px 18px; min-width: 150px;
+}
+.stat b { display: block; font-family: var(--display); font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13px; color: var(--muted); }
+
+/* Section heads */
+section { padding: 56px 0; }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 28px; }
+.sec-head h2 { font-family: var(--display); font-weight: 600; font-size: 34px; letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
+.sec-head p { margin: 0; color: var(--muted); max-width: 50ch; }
+
+/* Project cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  padding: 26px; display: flex; flex-direction: column; gap: 14px; min-width: 0;
+}
+.card.featured { grid-column: 1 / -1; }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.card h3 { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.2; margin: 0; text-wrap: balance; }
+.badge {
+  font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+  background: var(--chip-bg); color: var(--muted); white-space: nowrap;
+}
+.badge.public { background: var(--ok-bg); color: var(--accent); }
+.badge.private { background: var(--warn-bg); color: var(--warn); }
+.card > p { margin: 0; color: var(--muted); }
+.card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.card li { position: relative; padding-left: 18px; font-size: 15px; }
+.card li::before {
+  content: ""; position: absolute; left: 0; top: 0.72em; width: 6px; height: 6px;
+  border-radius: 50%; background: var(--accent);
+}
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
+.tags span {
+  font-family: var(--mono); font-size: 12px; color: var(--muted);
+  background: var(--chip-bg); padding: 4px 9px; border-radius: 6px;
+}
+.card .repo { font-size: 14px; font-weight: 500; }
+
+/* Approach */
+.principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.principle { border-top: 2px solid var(--accent); padding-top: 18px; }
+.principle h3 { font-family: var(--display); font-weight: 600; font-size: 21px; margin: 0 0 8px; }
+.principle p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* Stack */
+.stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.stack-group h3 { font-size: 14px; font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 12px; font-weight: 500; }
+.stack-group p { margin: 0; font-size: 15px; }
+
+/* Footer */
+footer { border-top: 1px solid var(--line); padding: 36px 0 56px; }
+footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+footer p { margin: 0; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 640px) {
+  .hero { padding: 56px 0 48px; }
+  .card { padding: 22px; }
+  .sec-head h2 { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Justin Barrow</div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#approach">Approach</a>
+      <a href="#stack">Stack</a>
+      <a href="https://github.com/justinbarrow30">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <p class="eyebrow">AI systems and security tooling</p>
+    <h1>I build AI systems that do real operational work.</h1>
+    <p class="lede">I take language models past the chatbot stage: give them tools, memory, and a job to own from start to finish. The projects below include what each one does, how it works, and what it does not prove.</p>
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><b>7</b><span>projects shown</span></div>
+      <div class="stat" role="listitem"><b>131</b><span>automated tests across two projects</span></div>
+      <div class="stat" role="listitem"><b>2016 to 2025</b><span>price history analyzed</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Selected work</h2>
+      <p>Public repos link to source. Private and local projects are described without links.</p>
+    </div>
+
+    <div class="grid">
+
+      <article class="card featured">
+        <div class="card-top">
+          <h3>CerberusAI: an agentic SOC that investigates alerts on its own</h3>
+          <span class="badge public">Public repo</span>
+        </div>
+        <p>An open-source, read-only security operations assistant. It learns a live baseline of your network, then investigates each SIEM alert and returns an auto-close or escalate verdict with plain-English evidence.</p>
+        <ul>
+          <li>Three independent detection layers: a deterministic baseline, unsupervised machine learning, and an LLM agent that weighs both before deciding.</li>
+          <li>The ML ensemble (Isolation Forest plus a PyTorch autoencoder) reaches 0.996 ROC-AUC on a synthetic benchmark. That validates the method, not real-world performance, and the repo says so.</li>
+          <li>Read-only by design: the code has no write path to the SIEM, hosts, or network gear.</li>
+          <li>Memory keys on a stable host identity, so history survives DHCP changes, containers, and autoscaling.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>FastAPI</span><span>MCP</span><span>scikit-learn</span><span>PyTorch</span><span>Docker</span></div>
+        <a class="repo" href="https://github.com/justinbarrow30/cerberus-ai">github.com/justinbarrow30/cerberus-ai</a>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>Multi-LLM Startup Venture Council</h3>
+          <span class="badge private">Private repo</span>
+        </div>
+        <p>Seven AI agents, each on a different frontier model, red-team a startup brief. A moderator synthesizes their conclusions into a decision memo instead of averaging them.</p>
+        <ul>
+          <li>Provider routing: each agent has an ordered preference list across eight providers, with fallback when a key is missing.</li>
+          <li>Quality tiers, including a brutal mode where each agent attacks the others' anonymized conclusions.</li>
+          <li>Every run logs the exact model, token counts, and estimated cost per agent.</li>
+        </ul>
+        <div class="tags"><span>TypeScript</span><span>Node.js 20+</span><span>Multi-provider LLMs</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>AgentRadar: log-first AI activity discovery</h3>
+          <span class="badge public">Public repo</span>
+        </div>
+        <p>Finds AI agents, LLM calls, and shadow-AI usage from logs a company already collects. No inline proxy, no agents to install, and no TLS decryption.</p>
+        <ul>
+          <li>Auto-detects Squid, DNS, CSV, and JSONL logs and normalizes them into one event shape.</li>
+          <li>Matches destinations against a signature database of AI providers, including gateways, MCP servers, and consumer AI apps.</li>
+          <li>A JSON policy file marks each provider as approved, shadow, or blocked, and flags large outbound transfers as possible data egress.</li>
+          <li>The README states the limits: it cannot see AI use that never crosses the monitored network.</li>
+        </ul>
+        <div class="tags"><span>TypeScript</span><span>Node.js 20+</span><span>Log analysis</span></div>
+        <a class="repo" href="https://github.com/justinbarrow30/agent-radar">github.com/justinbarrow30/agent-radar</a>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>Sentris: a runtime control plane for AI agents</h3>
+          <span class="badge private">Private repo</span>
+        </div>
+        <p>Sits in front of an agent's model and tool calls. Every action is checked, enforced, and recorded as evidence mapped to NIST AI RMF, ISO/IEC 42001, and the EU AI Act.</p>
+        <ul>
+          <li>One guard pipeline: kill switch, least-privilege policy, injection and redaction monitors, a behavior baseline, then a fused verdict of allow, redact, require approval, or deny.</li>
+          <li>Real MCP interception: a proxy sits between a live MCP client and the open-source filesystem server. Blocked writes never reach the server.</li>
+          <li>Hard violations halt the agent automatically. Each decision goes into a hash-chained audit log.</li>
+          <li>78 automated tests.</li>
+        </ul>
+        <div class="tags"><span>TypeScript</span><span>MCP</span><span>Audit logging</span><span>Policy as code</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>Crypto Research: pre-registered hypothesis tests</h3>
+          <span class="badge">Local project</span>
+        </div>
+        <p>Tests BTC and ETH hypotheses against historical data. Each hypothesis is locked before any data is downloaded or any result is seen, and every verdict gets published, including the ones that fail.</p>
+        <ul>
+          <li>Study 2 covers 87,622 of 87,672 hourly BTC candles from 2016 to 2025. Both BTC hypotheses came back unsupported.</li>
+          <li>Signals use only data that had already closed at the time. A leakage test caught an edge case, and the rule was fixed.</li>
+          <li>Uncertainty comes from a week-block bootstrap, not a single point estimate.</li>
+          <li>An earlier study was audited after its timing errors were found, and the audit stays alongside the original results.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>pytest</span><span>Statistics</span><span>Reproducible pipelines</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>U.S. Housing Market Explorer</h3>
+          <span class="badge">Local project</span>
+        </div>
+        <p>A public-data site for searching FHFA home price indexes by city, county, ZIP code, metro area, or state.</p>
+        <ul>
+          <li>Every raw input is recorded with its source URL, download time, and SHA-256 checksum. The build refuses to run if a file has changed.</li>
+          <li>Validation stops the build on missing columns, impossible dates, or non-positive index values. Missing values stay missing and are never interpolated.</li>
+          <li>Tests reconcile computed one-year changes against FHFA's own published figures.</li>
+          <li>Continuous integration runs the pipeline, tests, and site build on every push.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>Node.js 22+</span><span>GitHub Actions</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <h3>Crypto Agent: paper trading and research</h3>
+          <span class="badge">Local project</span>
+        </div>
+        <p>A local paper-trading app that runs on live public market data. It has no live-trading code path and needs no credentials.</p>
+        <ul>
+          <li>Three engines: a deterministic demo, a forward paper engine, and a research engine.</li>
+          <li>The research engine runs in shadow mode by default, so its proposals have no effect on any portfolio. A spending cap limits the optional cloud model.</li>
+          <li>Paper runs compare three portfolios started together on identical capital, timing, and costs.</li>
+          <li>All state lives in one SQLite file. 53 automated tests.</li>
+        </ul>
+        <div class="tags"><span>Python</span><span>SQLite</span><span>pytest</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>How I approach this work</h2>
+      <p>The same habits show up across every project.</p>
+    </div>
+    <div class="principles">
+      <div class="principle">
+        <h3>Read-only and reversible first</h3>
+        <p>CerberusAI has no write path. Sentris enforces a kill switch and approval gates before an agent can act. Autonomy comes after the controls, not before.</p>
+      </div>
+      <div class="principle">
+        <h3>Decide the test before the data</h3>
+        <p>Hypotheses are locked before results are seen, and checksums pin every input. A result is only as good as the process that produced it.</p>
+      </div>
+      <div class="principle">
+        <h3>Publish the limits</h3>
+        <p>Each README says what its method cannot show. That includes the ML benchmark that is synthetic and the hypotheses that came back unsupported.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Stack</h2>
+      <p>Tools I reach for, grouped by what they do.</p>
+    </div>
+    <div class="stack">
+      <div class="stack-group">
+        <h3>AI and agents</h3>
+        <p>LLM agent patterns, Model Context Protocol, structured outputs, tool use, multi-provider routing</p>
+      </div>
+      <div class="stack-group">
+        <h3>Security</h3>
+        <p>SIEM integration, log analysis, policy enforcement, tamper-evident audit logs, NIST AI RMF and ISO 42001 mapping</p>
+      </div>
+      <div class="stack-group">
+        <h3>Data and ML</h3>
+        <p>scikit-learn, PyTorch, unsupervised anomaly detection, statistical testing, reproducible pipelines</p>
+      </div>
+      <div class="stack-group">
+        <h3>Languages and platforms</h3>
+        <p>Python, TypeScript, Node.js, FastAPI, SQLite, Docker, GitHub Actions, React Native and Expo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Source code for the public projects is on <a href="https://github.com/justinbarrow30">github.com/justinbarrow30</a>.</p>
+    <p>Last updated December 2026.</p>
+  </div>
+</footer>
+
+</body>
+</html>
