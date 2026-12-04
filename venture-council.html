@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venture Council | Justin Barrow</title>
+<meta name="description" content="Venture Council: seven AI reviewers read a startup idea, and a moderator writes one report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">Justin Barrow</a>
+    <nav class="nav" aria-label="Site"><a href="index.html">All projects</a></nav>
+  </header>
+</div>
+
+<div class="reading">
+  <div class="page-head">
+    <a class="back" href="index.html">&larr; All projects</a>
+    <h1>Venture Council</h1>
+    <p class="summary">Seven AI reviewers read a startup idea, each from a different angle. A moderator then writes one report.</p>
+    <div class="page-meta">
+      <span class="badge private">Private code</span>
+      <span class="tag">TypeScript</span><span class="tag">Node.js 20+</span><span class="tag">Several AI providers</span>
+    </div>
+  </div>
+
+  <div class="page-body">
+
+    <h2>What it does</h2>
+    <p>Most startup ideas fail for two reasons: nobody needed them urgently, or they were harder to build than expected. I built Venture Council to find those problems early, before I spend weeks on an idea.</p>
+    <p>You write a short description of the idea. The council then runs seven reviewers, each with a fixed role: the market skeptic, the buyer, the investor, the security reviewer, the technical realist, and so on. Each one writes a skeptical review and gives a score from 1 to 10.</p>
+    <p>The moderator reads all seven reviews. It doesn't average the scores. It looks for the points that hold up and writes one report with a decision.</p>
+
+    <h2>Why the reviewers use different AI models</h2>
+    <p>A single AI model tends to agree with itself. When I gave every reviewer the same model, the reviews all sounded alike. Using different providers gives you different ways of thinking about the same idea. Each reviewer can be set to its own list of models, so one can run on one provider and another on a different one.</p>
+
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Write the idea.</strong> A markdown file with the problem, the customer, and a rough idea of what you'd charge.</li>
+      <li><strong>Pick a mode.</strong> Venture mode asks whether the idea is worth building. Engineering mode asks whether it can be built well.</li>
+      <li><strong>Review.</strong> Each reviewer reads the idea on its own and answers in the same format.</li>
+      <li><strong>Argue (optional).</strong> In brutal mode, each reviewer then reads the others' reviews with the names removed and argues with them. The final report focuses on which points survived that argument.</li>
+      <li><strong>Report.</strong> The moderator writes the final report. Every run also saves a summary and a record of which model each reviewer used, and what it cost.</li>
+    </ol>
+
+    <h2>Quality settings</h2>
+    <div class="note">
+      <ul>
+        <li><strong>mock:</strong> Runs the whole process with fake responses. Use it to test the pipeline without spending money.</li>
+        <li><strong>standard:</strong> Uses cheaper models from each provider.</li>
+        <li><strong>premium:</strong> Uses the strongest model each provider offers.</li>
+        <li><strong>brutal:</strong> Premium models, plus the second round of arguments. This is the most expensive setting.</li>
+      </ul>
+    </div>
+
+    <h2>What it can't do</h2>
+    <div class="note limits">
+      <ul>
+        <li>The reviews are only as good as the models behind them. A confident-sounding review can still be wrong.</li>
+        <li>Model names change often, so the config file has to be updated by hand.</li>
+        <li>If an API key is missing, that provider is skipped. If every provider is missing, the run falls back to mock mode, and the report says so.</li>
+      </ul>
+    </div>
+
+    <h2>Status</h2>
+    <p>The pipeline runs end to end, and it has a mock mode for testing without API keys. The code is private for now.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><a href="index.html">Back to all projects</a></p>
+    <p>Last updated December 2026.</p>
+  </div>
+</footer>
+
+</body>
+</html>

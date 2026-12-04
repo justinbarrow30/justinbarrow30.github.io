@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Research | Justin Barrow</title>
+<meta name="description" content="Crypto Research tests Bitcoin and Ether price ideas against history, with the rules written down first.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">Justin Barrow</a>
+    <nav class="nav" aria-label="Site"><a href="index.html">All projects</a></nav>
+  </header>
+</div>
+
+<div class="reading">
+  <div class="page-head">
+    <a class="back" href="index.html">&larr; All projects</a>
+    <h1>Crypto Research</h1>
+    <p class="summary">I wrote down what I expected to see in Bitcoin and Ether price history. Then I tested it. Both Bitcoin ideas failed, and I published that result.</p>
+    <div class="page-meta">
+      <span class="badge">Local project</span>
+      <span class="tag">Python</span><span class="tag">pytest</span><span class="tag">Statistics</span>
+    </div>
+  </div>
+
+  <div class="page-body">
+
+    <div class="facts">
+      <div class="fact"><b>10 years</b><span>of hourly Bitcoin data, 2016 to 2025</span></div>
+      <div class="fact"><b>2</b><span>Bitcoin ideas tested in the latest study</span></div>
+      <div class="fact"><b>0</b><span>ideas that held up in the latest study</span></div>
+    </div>
+
+    <h2>Why I built it</h2>
+    <p>Trading ideas look great in hindsight. You can always find a pattern in past prices that seems to predict the future. The problem is that most of those patterns are noise, and it's easy to fool yourself into seeing them.</p>
+    <p>So I set up the test the careful way. I decide exactly what I'm testing, lock in the rules, and only then run the test on past data. The results get published no matter how they turn out.</p>
+
+    <h2>How a test runs</h2>
+    <ol class="steps">
+      <li><strong>Write the idea down.</strong> I define exactly what counts as a signal, what the result gets compared to, and how I'll judge it.</li>
+      <li><strong>Lock it.</strong> The rules get a fingerprint (a hash) before I download any results. If I change the rules later, the fingerprint won't match.</li>
+      <li><strong>Only use past data.</strong> A signal can only use prices that had already closed at the time. A leakage test caught one case where the code could peek one hour ahead. I fixed it and kept the test.</li>
+      <li><strong>Run it.</strong> The test covers hourly Bitcoin data from 2016 to 2025, which is 87,622 of 87,672 hours. The 50 missing hours are documented.</li>
+      <li><strong>Measure the uncertainty.</strong> I use a week-block bootstrap, which resamples the data in week-sized chunks. That shows whether a result could just be a lucky streak.</li>
+      <li><strong>Publish the verdict.</strong> Supported or unsupported, the report says which and why.</li>
+    </ol>
+
+    <h2>What the latest study found</h2>
+    <div class="note">
+      <p><strong>Early-day selloff, then continuation (Bitcoin): unsupported.</strong> Bitcoin rose 0.41% on average over the rest of the day after these signals. On other days it rose 0.18%. The gap is too small to trust.</p>
+      <p><strong>Plateau after a rally, then reversal (Bitcoin): unsupported.</strong> The idea predicted a drop. Bitcoin rose 4.3% on average over the next week, compared with 1.4% on other weeks.</p>
+    </div>
+
+    <h2>An earlier study that didn't hold up</h2>
+    <p>My first study looked promising, but an audit later showed that timing errors had shaped which setup I picked. I left the audit next to the original results, so anyone can see both. The first study is closed.</p>
+
+    <h2>What it can't do</h2>
+    <div class="note limits">
+      <ul>
+        <li>Past prices don't guarantee anything about future prices.</li>
+        <li>Only two hypotheses have been tested. A result on these two says nothing about other ideas.</li>
+        <li>The data has a few gaps, and they are listed in the summary file.</li>
+      </ul>
+    </div>
+
+    <h2>Status</h2>
+    <p>Complete for the current study. The code and reports are local. The 2026 data is kept separate and has not been used yet.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><a href="index.html">Back to all projects</a></p>
+    <p>Last updated December 2026.</p>
+  </div>
+</footer>
+
+</body>
+</html>

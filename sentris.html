@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentris | Justin Barrow</title>
+<meta name="description" content="Sentris is a checkpoint for AI agents. It checks each action against rules and keeps a record of every decision.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">Justin Barrow</a>
+    <nav class="nav" aria-label="Site"><a href="index.html">All projects</a></nav>
+  </header>
+</div>
+
+<div class="reading">
+  <div class="page-head">
+    <a class="back" href="index.html">&larr; All projects</a>
+    <h1>Sentris</h1>
+    <p class="summary">A checkpoint for AI agents. Before an agent reads a file, calls a tool, or sends data out, Sentris checks the request and writes down what it decided.</p>
+    <div class="page-meta">
+      <span class="badge private">Private code</span>
+      <span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">MCP</span><span class="tag">78 tests</span>
+    </div>
+  </div>
+
+  <div class="page-body">
+
+    <h2>What it does</h2>
+    <p>AI agents can do real things. They can read files, call tools, and send data to other services. If an agent gets tricked, for example by text hidden in a document it reads, it can do those things in ways nobody intended.</p>
+    <p>Sentris sits between the agent and everything it wants to do. Each request goes through Sentris first. Sentris can allow it, remove sensitive data from it, ask a person to approve it, or block it. If an agent clearly misbehaves, Sentris can freeze that agent until someone resets it.</p>
+    <p>Every decision goes into a log. Each entry includes a fingerprint of the entry before it, so if someone edits an old entry, the chain breaks and the change shows up.</p>
+
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Check if the agent is frozen.</strong> If it is, the request is blocked right away.</li>
+      <li><strong>Check the policy.</strong> Each agent has a list of tools it may use. Anything else is denied.</li>
+      <li><strong>Run the monitors.</strong> They look for prompt injection (text trying to hijack the agent), sensitive data such as keys or personal details, and unusual behavior, like a tool the agent has never used before.</li>
+      <li><strong>Decide.</strong> The results are combined into one decision: allow, redact, ask for approval, or deny. A single serious warning is enough to block, and mild warnings don't cancel it out.</li>
+      <li><strong>Record it.</strong> The decision is added to the audit log.</li>
+    </ol>
+
+    <h2>A quick demo</h2>
+    <p>The demo puts Sentris in front of the real filesystem server from the Model Context Protocol (MCP). An agent tries three things:</p>
+    <ul>
+      <li>Reading a file is allowed, and the real file comes back.</li>
+      <li>Writing a file is denied. The request is stopped at Sentris, so it never reaches the server and nothing is written to disk.</li>
+      <li>After the denied write, the agent is frozen. Its next request, a move, is denied too.</li>
+    </ul>
+
+    <h2>What it can't do</h2>
+    <div class="note limits">
+      <ul>
+        <li>The prompt-injection check uses rules and patterns. It is not a trained classifier, so it will miss some attacks.</li>
+        <li>Sensitive-data removal works on patterns it knows. Anything in an unfamiliar format can slip through.</li>
+        <li>It runs on one machine so far. Hosted deployment, shared policies across a team, and a central dashboard are not built.</li>
+      </ul>
+    </div>
+
+    <h2>Status</h2>
+    <p>The core gateway, the monitors, the audit log, and the demo all work, with 78 automated tests. The code is private for now.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><a href="index.html">Back to all projects</a></p>
+    <p>Last updated December 2026.</p>
+  </div>
+</footer>
+
+</body>
+</html>

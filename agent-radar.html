@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentRadar | Justin Barrow</title>
+<meta name="description" content="AgentRadar finds AI tools in use across a company, using network logs it already has.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">Justin Barrow</a>
+    <nav class="nav" aria-label="Site"><a href="index.html">All projects</a><a href="https://github.com/justinbarrow30/agent-radar">Code on GitHub</a></nav>
+  </header>
+</div>
+
+<div class="reading">
+  <div class="page-head">
+    <a class="back" href="index.html">&larr; All projects</a>
+    <h1>AgentRadar</h1>
+    <p class="summary">Finds the AI tools people are using at work, using the network logs a company already keeps.</p>
+    <div class="page-meta">
+      <span class="badge public">Public code</span>
+      <span class="tag">TypeScript</span><span class="tag">Node.js 20+</span><span class="tag">Log analysis</span>
+    </div>
+  </div>
+
+  <div class="page-body">
+
+    <h2>What it does</h2>
+    <p>Many companies don't know which AI tools their staff and software are using. Someone might paste company data into a chat app, or a script might call an AI service nobody approved.</p>
+    <p>AgentRadar reads logs you already have and finds every connection to an AI service. It shows which service was contacted, which machine or user made the call, and whether that service is approved. The output is a report that someone in security or management can read without digging through logs.</p>
+
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Read the logs.</strong> It takes logs from a web proxy, a DNS server, or a CSV file you export. It works out the format on its own.</li>
+      <li><strong>Find the AI traffic.</strong> It compares each destination against a list of known AI services. The list covers AI APIs, AI gateways, and AI chat apps.</li>
+      <li><strong>Apply your policy.</strong> A policy file says which services are approved, which are blocked, and which machines are allowed to use AI. Anything else is flagged as unapproved.</li>
+      <li><strong>Flag big uploads.</strong> If a single call sends a lot of data to an AI service, it's flagged as a possible data leak.</li>
+      <li><strong>Write the report.</strong> You get a markdown report and a JSON file, plus an overall risk score for the environment.</li>
+    </ol>
+
+    <h2>Try it</h2>
+    <p>The repo includes made-up sample logs, so you can run it straight away:</p>
+    <pre class="codebox">npm install
+npm run gen-samples
+npm run radar -- scan samples/</pre>
+    <p>The report is written to the <code>outputs</code> folder.</p>
+
+    <h2>What it can't do</h2>
+    <div class="note limits">
+      <ul>
+        <li>It doesn't decrypt traffic, so it can't see what was sent. It only sees where the traffic went and how big it was.</li>
+        <li>If AI use happens entirely inside a vendor's cloud and never crosses your network, it won't show up.</li>
+        <li>The list of AI services has to be kept up to date. New services won't be detected until they're added.</li>
+      </ul>
+    </div>
+
+    <h2>Status</h2>
+    <p>Working on sample data. It hasn't been run on a real company's logs yet.</p>
+    <p><a href="https://github.com/justinbarrow30/agent-radar">Read the code and the full README on GitHub</a></p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><a href="index.html">Back to all projects</a></p>
+    <p>Last updated December 2026.</p>
+  </div>
+</footer>
+
+</body>
+</html>

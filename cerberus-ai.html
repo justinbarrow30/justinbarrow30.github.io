@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CerberusAI | Justin Barrow</title>
+<meta name="description" content="CerberusAI reads security alerts, learns your network's normal behavior, and closes the boring ones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">Justin Barrow</a>
+    <nav class="nav" aria-label="Site"><a href="index.html">All projects</a><a href="https://github.com/justinbarrow30/cerberus-ai">Code on GitHub</a></nav>
+  </header>
+</div>
+
+<div class="reading">
+  <div class="page-head">
+    <a class="back" href="index.html">&larr; All projects</a>
+    <h1>CerberusAI</h1>
+    <p class="summary">An AI helper for security teams. It reads alerts, learns what normal looks like on your network, and closes the ones that are just noise.</p>
+    <div class="page-meta">
+      <span class="badge public">Public code</span>
+      <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">MCP</span><span class="tag">scikit-learn</span><span class="tag">PyTorch</span><span class="tag">Docker</span>
+    </div>
+  </div>
+
+  <div class="page-body">
+
+    <figure class="shot">
+      <img src="img/cerberus-console.png" alt="The CerberusAI console showing an escalated alert and its summary" width="2948" height="1608">
+      <figcaption>The console. This alert was escalated because a machine reached a database it had never contacted before.</figcaption>
+    </figure>
+
+    <h2>What it does</h2>
+    <p>Security tools send a lot of alerts, and most of them are harmless. An analyst has to check each one by hand, which takes time. CerberusAI does the first check for you.</p>
+    <p>When an alert comes in, CerberusAI compares it with what it has learned about your network. If the activity fits normal behavior for that machine, it closes the alert and says why. If the activity is new or risky, it sends the alert to an analyst with a summary of what it found.</p>
+
+    <h2>Two alerts, one IP address</h2>
+    <p>Both cases below come from the same IP address, and both are SSH login failures. The alert itself looks the same. The difference is what CerberusAI knows about the network.</p>
+
+    <figure class="shot">
+      <img src="img/cerberus-auto-close.png" alt="An alert that CerberusAI closed automatically" width="2948" height="1608">
+      <figcaption><strong>Closed.</strong> The machine has talked to this server before, there were no successful logins, and the number of attempts is within its usual range. The score is 2 out of 10, and no person had to look at it.</figcaption>
+    </figure>
+
+    <p>A short while later, the same IP reached <code>secure-db</code>. That's a critical server it had never contacted before. The same kind of failures now get a score of 8 out of 10 and go to an analyst.</p>
+
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Connect.</strong> You point CerberusAI at your security system with a read-only login. It can read alerts. It can't change anything.</li>
+      <li><strong>Learn.</strong> Over time it builds a picture of your network: which machines exist, which ones talk to each other, and what normal looks like for each one.</li>
+      <li><strong>Check.</strong> When an alert arrives, it compares the alert with that picture and pulls the machine's recent history.</li>
+      <li><strong>Score.</strong> A machine learning model looks at many signals together and rates how unusual the pattern is. The model is one input. It doesn't make the final call on its own.</li>
+      <li><strong>Decide.</strong> An AI agent reads the evidence and gives a verdict: close the alert, keep watching, or escalate.</li>
+      <li><strong>Explain.</strong> Every verdict is saved with its reasons, so an analyst can check the work.</li>
+    </ol>
+
+    <h2>The machine learning part</h2>
+    <p>Some attacks look normal when you check each signal alone, but look strange when you check them together. To catch those, I trained two unsupervised models on normal activity: an Isolation Forest and a small PyTorch autoencoder. They don't need examples of attacks to learn from. On a synthetic test set, the combined score reached 0.996 ROC-AUC. A score of 1.0 would be perfect separation.</p>
+
+    <figure class="shot">
+      <img src="img/cerberus-roc.png" alt="ROC curve for the anomaly detection ensemble" width="960" height="800">
+      <figcaption>ROC curve from the synthetic test. The test data was generated, so this shows the method works on that data. It does not show how well it would work on a real network.</figcaption>
+    </figure>
+
+    <h2>What it can't do</h2>
+    <div class="note limits">
+      <ul>
+        <li>It can only see alerts that reach your security system. Traffic that never gets logged is invisible to it.</li>
+        <li>The machine learning score was tested on synthetic data. Its accuracy on real traffic is not known yet.</li>
+        <li>It sends alert text to the AI model you choose. Check that your organization allows that before you set it up.</li>
+        <li>It never blocks, quarantines, or changes anything. That is on purpose, and it means a person still makes every change.</li>
+      </ul>
+    </div>
+
+    <h2>Try it without a security system</h2>
+    <p>You can see the console with demo data, using the repo:</p>
+    <pre class="codebox">pip install -r requirements.txt
+python lab/demo_fixture.py
+python -m uvicorn dashboard:app --port 8787</pre>
+    <p>Then open <code>http://localhost:8787</code>.</p>
+
+    <h2>Status</h2>
+    <p>Working code, public on GitHub. The Wazuh adapter was tested end to end against a live lab. The Elastic and Security Onion adapters work but may need small changes to match your field names. Adapters for Microsoft Sentinel are built but not yet tested against a live workspace.</p>
+    <p><a href="https://github.com/justinbarrow30/cerberus-ai">Read the code and the full README on GitHub</a></p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><a href="index.html">Back to all projects</a></p>
+    <p>Last updated December 2026.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Agent | Justin Barrow</title>
+<meta name="description" content="Crypto Agent is a practice trading app that uses real public prices and pretend money.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">Justin Barrow</a>
+    <nav class="nav" aria-label="Site"><a href="index.html">All projects</a></nav>
+  </header>
+</div>
+
+<div class="reading">
+  <div class="page-head">
+    <a class="back" href="index.html">&larr; All projects</a>
+    <h1>Crypto Agent</h1>
+    <p class="summary">A practice trading app. It uses real public prices and pretend money. It has no way to trade with real money.</p>
+    <div class="page-meta">
+      <span class="badge">Local project</span>
+      <span class="tag">Python</span><span class="tag">SQLite</span><span class="tag">pytest</span>
+    </div>
+  </div>
+
+  <div class="page-body">
+
+    <h2>What it does</h2>
+    <p>Crypto Agent lets you test trading ideas without risking money. It has three parts:</p>
+    <ul>
+      <li><strong>Demo:</strong> fake price data that you step through at your own pace.</li>
+      <li><strong>Paper trading:</strong> live public prices from Coinbase. The app records what each trade would have done. No real orders are sent.</li>
+      <li><strong>Research:</strong> an engine that proposes trading ideas, checks them, and logs the results.</li>
+    </ul>
+
+    <h2>How paper runs work</h2>
+    <p>Each paper run starts three portfolios at the same time, with the same money, the same timing, and the same costs:</p>
+    <ul>
+      <li>one that just buys and holds,</li>
+      <li>one that follows a simple trend rule,</li>
+      <li>one that follows the same rule with the research ideas added.</li>
+    </ul>
+    <p>Because they all start together, you can see whether the extra work actually helped.</p>
+
+    <h2>How the research part stays safe</h2>
+    <div class="note">
+      <p>By default, the research engine runs in <strong>shadow mode</strong>. Its ideas get recorded, but they don't change any portfolio. The optional cloud AI model is off until you set it up, and it has a spending cap.</p>
+    </div>
+
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Demo.</strong> The app steps through made-up prices, filling orders and tracking equity and drawdown as it goes.</li>
+      <li><strong>Paper.</strong> Each hour it looks at the latest candle, makes a decision, gets a fresh price quote, and records a simulated fill.</li>
+      <li><strong>Research.</strong> It gathers evidence, asks a model to propose a hypothesis, checks that hypothesis, and only then logs the result.</li>
+      <li><strong>Save.</strong> Everything lives in one SQLite file. You can back it up by copying that file, or reset one part without touching the others.</li>
+    </ol>
+
+    <h2>What it can't do</h2>
+    <div class="note limits">
+      <ul>
+        <li>Simulated fills use public quote prices. They are not what a real brokerage would charge.</li>
+        <li>The paper worker only runs while the app is open.</li>
+        <li>There is no live-trading code. That's on purpose.</li>
+      </ul>
+    </div>
+
+    <h2>Status</h2>
+    <p>Working, with 53 automated tests. The code is local for now.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><a href="index.html">Back to all projects</a></p>
+    <p>Last updated December 2026.</p>
+  </div>
+</footer>
+
+</body>
+</html>

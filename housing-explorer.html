@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Housing Explorer | Justin Barrow</title>
+<meta name="description" content="Housing Explorer shows how home prices have changed in U.S. areas, using official FHFA data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">Justin Barrow</a>
+    <nav class="nav" aria-label="Site"><a href="index.html">All projects</a></nav>
+  </header>
+</div>
+
+<div class="reading">
+  <div class="page-head">
+    <a class="back" href="index.html">&larr; All projects</a>
+    <h1>Housing Explorer</h1>
+    <p class="summary">Search a U.S. city, county, ZIP code, or state and see how its home prices have changed over time.</p>
+    <div class="page-meta">
+      <span class="badge">Local project</span>
+      <span class="tag">Python</span><span class="tag">Node.js 22+</span><span class="tag">GitHub Actions</span>
+    </div>
+  </div>
+
+  <div class="page-body">
+
+    <h2>What it does</h2>
+    <p>The site uses price data from the Federal Housing Finance Agency (FHFA). You pick an area and see how its home price index has moved over the years, with yearly and quarterly percent changes.</p>
+    <div class="note">
+      <p><strong>One thing to know:</strong> the site shows index levels and percent changes, not dollar prices. The FHFA index measures how the price of the same kind of home changes over time. It doesn't tell you what a home costs.</p>
+    </div>
+
+    <h2>What you can look up</h2>
+    <ul>
+      <li><strong>States, regions, metro areas, and the whole country:</strong> quarterly data.</li>
+      <li><strong>Counties and 3-digit ZIP codes:</strong> yearly data. FHFA labels this as experimental.</li>
+      <li><strong>5-digit ZIP codes:</strong> yearly data, loaded when you ask for one.</li>
+      <li><strong>Cities and towns:</strong> FHFA doesn't measure these directly. The city page shows the county, metro, state, and national indexes that cover it, starting with the most local one.</li>
+    </ul>
+
+    <h2>How the data gets to the site</h2>
+    <ol class="steps">
+      <li><strong>Download.</strong> The raw FHFA files are saved, and each one is recorded with its web address, the time it was downloaded, and a checksum. A checksum is a fingerprint of the file.</li>
+      <li><strong>Check.</strong> Before anything is built, the code checks the files. If a file has changed since it was recorded, the build stops. The same goes for missing columns, impossible dates, or index values of zero or below.</li>
+      <li><strong>Calculate.</strong> All the numbers are calculated in one module, so the site only shows numbers the pipeline produced. Missing values stay missing. Nothing is filled in with a guess.</li>
+      <li><strong>Test.</strong> The tests compare my calculated yearly changes with the changes FHFA publishes, to make sure they match.</li>
+      <li><strong>Build.</strong> The site is built as plain static files, so it doesn't need a server to run.</li>
+    </ol>
+
+    <h2>Running it</h2>
+    <pre class="codebox">python -m pipeline.run all      # download, check, and build the data
+cd web
+npm install
+npm run dev                    # preview at http://localhost:3000</pre>
+
+    <h2>What it can't do</h2>
+    <div class="note limits">
+      <ul>
+        <li>Cities are shown through the wider area they belong to, not as their own measured index.</li>
+        <li>The county and ZIP series are marked experimental by FHFA, so they may change more than the state data.</li>
+        <li>Data only updates when FHFA publishes a new release. The refresh has to be run by hand.</li>
+      </ul>
+    </div>
+
+    <h2>Status</h2>
+    <p>Working. The code is local for now, and the license for the code hasn't been decided yet.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><a href="index.html">Back to all projects</a></p>
+    <p>Last updated December 2026.</p>
+  </div>
+</footer>
+
+</body>
+</html>
