@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Development Intelligence Agent | Justin Barrow</title>
+<meta name="description" content="A tool that scans public contract data and news every night and flags what a business development team should look at.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">Justin Barrow</a>
+    <nav class="nav" aria-label="Site"><a href="index.html">All projects</a></nav>
+  </header>
+</div>
+
+<div class="reading">
+  <div class="page-head">
+    <a class="back" href="index.html">&larr; All projects</a>
+    <h1>Business Development Intelligence Agent</h1>
+    <p class="summary">A tool that reads public contract data and news every night, then flags what a business development team should look at.</p>
+    <div class="page-meta">
+      <span class="badge private">Private code</span>
+      <span class="tag">Python</span><span class="tag">Scheduled jobs</span><span class="tag">AI language models</span><span class="tag">Hosted database</span>
+    </div>
+  </div>
+
+  <div class="note">
+    <p><strong>The problem:</strong> Finding the right contract opportunities means reading a lot of public notices and news, most of which don't matter.</p>
+    <p><strong>What it does:</strong> Each night it collects public contract data and news, keeps what fits the business's capabilities, and writes a short daily report.</p>
+    <p><strong>Status:</strong> Built and set up to run daily. The code is private.</p>
+  </div>
+
+  <div class="page-body">
+
+    <h2>What it does</h2>
+    <p>Business development teams need to know about opportunities early. The useful signals are spread across government databases, procurement notices, and industry news, and checking them by hand takes hours.</p>
+    <p>This tool does the first pass. It sorts what it finds against the business's own list of capabilities, so the team sees a short list of items worth a closer look instead of everything that was published that day.</p>
+
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Collect.</strong> Every night, a scheduled job pulls public contract records and industry news from several public sources.</li>
+      <li><strong>Filter.</strong> Each item is scored against the business's capabilities. The scoring rules live in a config file, so they can be tuned without changing the code.</li>
+      <li><strong>Watch renewals.</strong> It keeps track of contracts close to their end date, since those are often rebid. The team gets an early notice.</li>
+      <li><strong>Analyze on request.</strong> For one opportunity, a language model compares it with the capabilities, points out gaps, and drafts an outline of a capture plan.</li>
+      <li><strong>Report.</strong> The results go into a daily digest and a small dashboard. People can dismiss items or leave feedback, and that feedback is saved.</li>
+    </ol>
+
+    <h2>Design choices</h2>
+    <div class="note">
+      <ul>
+        <li><strong>Public sources only.</strong> The tool doesn't read anything private.</li>
+        <li><strong>The model drafts, a person decides.</strong> The AI suggests and summarizes. Pursuing an opportunity is always a human call.</li>
+        <li><strong>Rules you can read.</strong> Scoring is set in plain config files, so anyone on the team can see why an item was flagged.</li>
+      </ul>
+    </div>
+
+    <h2>What it can't do</h2>
+    <div class="note limits">
+      <ul>
+        <li>It is only as good as the public data. Anything that isn't published doesn't show up.</li>
+        <li>A bad scoring rule means bad picks. The rules need regular review.</li>
+        <li>It drafts, it doesn't finish. Capture plans still need real work from the team.</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><a href="index.html">Back to all projects</a></p>
+    <p>Last updated December 2026.</p>
+  </div>
+</footer>
+
+</body>
+</html>
