@@ -36,6 +36,11 @@
     <p>Many companies don't know which AI tools their staff and software are using. Someone might paste company data into a chat app, or a script might call an AI service nobody approved.</p>
     <p>AgentRadar reads logs you already have and finds every connection to an AI service. It shows which service was contacted, which machine or user made the call, and whether that service is approved. The output is a report that someone in security or management can read without digging through logs.</p>
 
+    <figure class="shot">
+      <img src="img/agent-radar-report.png" alt="The top of a sample AgentRadar report, with an executive summary and a table of AI providers" width="1164" height="900">
+      <figcaption>The top of a sample report. The data is synthetic, made by the project's sample script, so these numbers don't come from a real company.</figcaption>
+    </figure>
+
     <h2>How it works</h2>
     <ol class="steps">
       <li><strong>Read the logs.</strong> It takes logs from a web proxy, a DNS server, or a CSV file you export. It works out the format on its own.</li>
