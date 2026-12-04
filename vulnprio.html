@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vulnprio | Justin Barrow</title>
+<meta name="description" content="vulnprio decides which vulnerabilities to fix first, using CISA, FIRST and CERT/CC methods, and explains every decision.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">Justin Barrow</a>
+    <nav class="nav" aria-label="Site"><a href="index.html">All projects</a></nav>
+  </header>
+</div>
+
+<div class="reading">
+  <div class="page-head">
+    <a class="back" href="index.html">&larr; All projects</a>
+    <h1>vulnprio</h1>
+    <p class="summary">A tool that decides which vulnerabilities to fix first, and writes down why.</p>
+    <div class="page-meta">
+      <span class="badge">Local project</span>
+      <span class="tag">Python</span><span class="tag">CVSS 3.1</span><span class="tag">EPSS</span><span class="tag">CISA KEV</span><span class="tag">SSVC</span><span class="tag">27 tests</span>
+    </div>
+  </div>
+
+  <div class="note">
+    <p><strong>The problem:</strong> Scanners find thousands of vulnerabilities. Sorting them by CVSS score tells you how bad a bug could be, but not whether anyone is using it or how much it matters on your network.</p>
+    <p><strong>What it does:</strong> It asks four questions about each finding, combines the answers using a published decision table from CISA and CERT/CC, and explains the result in plain English.</p>
+    <p><strong>Status:</strong> Working, with a sample data set and a validation check against NIST's published scores.</p>
+  </div>
+
+  <div class="page-body">
+
+    <h2>What it does</h2>
+    <p>Each finding gets one of four actions, with a target number of days: Immediate, Out-of-cycle, Scheduled, or Defer. Inside each action, findings are ordered by a risk index, so the most dangerous ones come first.</p>
+    <p>Every decision comes with a short explanation, so an analyst can check the reasoning, and a manager can read the report without any security background.</p>
+
+    <h2>Example output</h2>
+    <p>This is the wording the tool produces for a finding that CISA lists as actively exploited on an internet-facing server:</p>
+    <div class="codebox">CISA lists this vulnerability as known to be exploited in the wild,
+so it is treated as active exploitation.
+
+The asset is reachable from outside the network.
+
+The attack can be automated: it runs over the network, needs no login,
+and needs no action from a user.
+
+The SSVC decision table gives: immediate, with a target of 3 days.</div>
+
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Exploitation.</strong> Is the bug on CISA's list of known exploited vulnerabilities? If so, it is treated as active. If not, a high EPSS score (FIRST's estimate of the chance of exploitation in the next 30 days) counts as a public proof of concept.</li>
+      <li><strong>Exposure.</strong> How reachable is the asset? Taken from the asset inventory: open to the internet, controlled, or on a small internal segment.</li>
+      <li><strong>Automatable.</strong> Can an attacker run the attack by script, with no login and no user action? This is read from the CVSS vector.</li>
+      <li><strong>Human impact.</strong> How much harm would follow if this asset were compromised? Taken from the asset's criticality.</li>
+      <li><strong>Action.</strong> The four answers are looked up in the SSVC deployer table, all 72 combinations, copied unchanged from CERT/CC.</li>
+      <li><strong>Severity.</strong> CVSS 3.1 is computed from the vector, then adjusted for the asset. A critical asset raises the score. An asset that can't be reached from outside lowers the attack vector it is scored with.</li>
+    </ol>
+
+    <h2>The math, briefly</h2>
+    <p>The CVSS score comes from FIRST's published equations, implemented exactly as written. The adjustment for each asset uses requirement multipliers from its criticality, and a reachability cap on the attack vector.</p>
+    <p>The risk index used to order findings inside a tier is:</p>
+    <div class="codebox">risk index = 100 × likelihood × (environmental score ÷ 10)</div>
+    <p>Likelihood is 1.0 for confirmed exploitation, and the EPSS probability otherwise.</p>
+
+    <h2>How I checked it</h2>
+    <ul>
+      <li><strong>The CVSS math matches NIST.</strong> For 57 real CVEs, the computed base score matches the score in the National Vulnerability Database exactly.</li>
+      <li><strong>The decision table is complete.</strong> The tool refuses to run if any of the 72 combinations are missing.</li>
+      <li><strong>27 automated tests</strong> cover the scoring rules, the table lookups, the override for confirmed exploitation, the reachability caps, and the ordering.</li>
+    </ul>
+
+    <h2>What it can't do</h2>
+    <div class="note limits">
+      <ul>
+        <li>It gives an order and a reason. A person still decides.</li>
+        <li>EPSS is a model estimate, not a fact. The tool uses it as a probability and says so in the report.</li>
+        <li>It has not been tested against historical outcomes. The free feeds only publish current EPSS scores, so there is no fair backtest yet.</li>
+        <li>Public exploit data isn't in the free feeds, so EPSS is used as a stand-in. The threshold is set in a policy file.</li>
+        <li>The action targets (3, 14, 60 and 180 days) are defaults. Each organization should set its own.</li>
+        <li>It supports CVSS 3.1 only. CVSS 4.0 is not supported yet.</li>
+      </ul>
+    </div>
+
+    <h2>Status</h2>
+    <p>The core tool and tests work, and the method is written up in a separate document. The code is local for now.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><a href="index.html">Back to all projects</a></p>
+    <p>Last updated December 2026.</p>
+  </div>
+</footer>
+
+</body>
+</html>
